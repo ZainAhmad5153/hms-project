@@ -16,6 +16,9 @@ $name=$ses->Get("name");
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
     <meta name="author" content="">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <title><?php echo $GLOBALS['title'];?></title>
 
@@ -52,7 +55,7 @@ $name=$ses->Get("name");
 
 </head>
 
-<body>
+<body class="hms-ui admin-ui">
 
 <div id="wrapper">
 
@@ -85,7 +88,7 @@ $name=$ses->Get("name");
                     <li><a href="<?php echo $base_url;?>ui/setting/adduser.php"><i class="fa fa-gear fa-fw"></i> Settings</a>
                     </li>
                     <li class="divider"></li>
-                    <li><a href="<?php echo $base_url;?>index.php"><i class="fa fa-sign-out fa-fw"></i> Logout</a>
+                    <li><a href="<?php echo $base_url;?>logout.php"><i class="fa fa-sign-out fa-fw"></i> Logout</a>
                     </li>
                 </ul>
                 <!-- /.dropdown-user -->

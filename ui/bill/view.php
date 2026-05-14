@@ -109,6 +109,23 @@ if($loginGrp === "UG004"){
 <div id="page-wrapper">
     <div class="row">
         <div class="col-lg-12">
+            <div class="panel panel-default hms-hero">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h2 class="hms-hero-title">Billing Workspace</h2>
+                            <p class="hms-hero-subtitle">Review generated bills, inspect line items and manage billing actions quickly.</p>
+                        </div>
+                        <div class="col-md-4 text-right">
+                            <span class="hms-chip"><i class="fa fa-file-text-o"></i> Billing Module</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
             <h1 class="page-header">
                 <i class="fa fa-hand-o-right"></i> Billing View
                 <?php if($loginGrp === "UG001"): ?>
@@ -122,7 +139,7 @@ if($loginGrp === "UG004"){
 
     <div class="row">
         <div class="col-lg-12">
-            <div class="panel panel-default">
+            <div class="panel panel-default hms-elevated">
                 <div class="panel-heading">
                     <i class="fa fa-info-circle fa-fw"></i> Hostel Bill List View
                     <div class="pull-right">

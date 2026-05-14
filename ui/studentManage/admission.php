@@ -31,13 +31,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $db = new \dbPlayer\dbPlayer();
         $msg = $db->open();
         //echo '<script type="text/javascript"> alert("'.$msg.'");</script>';
-        if ($msg = "true") {
+        if ($msg == "true") {
             $userIds = $db->getAutoId("U");
             $flup = new fileUploader\fileUploader();
-            $perPhoto = $flup->upload("/hms/files/photos/",$_FILES['perPhoto'], $userIds[1]);
-           // var_dump($perPhoto);
+            $hasFile = isset($_FILES['perPhoto']) && !empty($_FILES['perPhoto']['name']) && $_FILES['perPhoto']['error'] === 0;
+            $perPhoto = $hasFile ? $flup->upload("/hms/files/photos/", $_FILES['perPhoto'], $userIds[1]) : '';
             $handyCam=new \handyCam\handyCam();
-           if (strpos($perPhoto, 'Error:') === false) {
+           if (!$hasFile || strpos($perPhoto, 'Error:') === false) {
                 $dateNow=date("Y-m-d");
                 $data = array(
                     'userId' => $userIds[1],
@@ -68,7 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     'isActive' => 'Y'
                 );
                 $result = $db->insertData("studentinfo",$data);
-                if($result>=0) {
+                if (is_numeric($result) && $result > 0) {
                     $userPass = md5("hms2015".$_POST['password']);
                     $data = array(
                         'userId' => $userIds[1],
@@ -216,8 +216,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <label>Photo</label>
                                             <div class="input-group">
 
-                                                <input type="file" class="form-control" name="perPhoto" required>
+                                                <input type="file" class="form-control" name="perPhoto">
                                             </div>
+                                            <small class="text-muted">Optional. JPG/PNG &lt; 1MB.</small>
                                         </div>
 
                                     </div>

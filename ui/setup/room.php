@@ -105,13 +105,13 @@ function getData()
                 $GLOBALS['output'] = '<div class="table-responsive">
                 <table id="roomList" class="table table-striped table-bordered table-hover">
                     <thead>
-                        32
+                        <tr>
                             <th>Room No</th>
                             <th>No Of Seat</th>
                             <th>Block No</th>
                             <th>Description</th>
                             <th>Action</th>
-                        32
+                        </tr>
                     </thead>
                     <tbody>';
                 

@@ -51,10 +51,20 @@ if (isset($_POST["btnSave"])) {
     $msg = $db->open();
 
     if ($msg == "true") {
-        $billId = $ses->Get("billIdFor");
-        $userId = $ses->Get("userId");
+        $billId = isset($_POST['billId']) ? trim($_POST['billId']) : '';
+        $userId = isset($_POST['billTo']) ? trim($_POST['billTo']) : '';
         $rows = sizeof($_POST['type']);
         $count = 0;
+        $result = "";
+        
+        if ($billId === "" || $userId === "") {
+            echo '<script type="text/javascript"> alert("Invalid bill update request.");
+            window.location.href = "view.php";
+            </script>';
+            exit();
+        }
+        
+        $db->delete("DELETE FROM billing WHERE billId='" . $db->escape($billId) . "'");
         
         for ($i = 0; $i < $rows; $i++) {
             if ($_POST['type'][$i] !== "" && $_POST['amount'][$i] !== "") {
@@ -67,13 +77,13 @@ if (isset($_POST["btnSave"])) {
                 );
                 
                 $result = $db->insertData("billing", $data);
-                if ($result >= 0) {
+                if (is_numeric($result) && $result > 0) {
                     $count++;
                 }
             }
         }
         
-        if ($rows == $count) {
+        if ($count > 0) {
             echo '<script type="text/javascript"> alert("Bill [' . $billId . '] updated successfully.[' . $count . ']");
             window.location.href = "view.php";
             </script>';
@@ -122,7 +132,7 @@ if (isset($_GET['id']) && !isset($_GET['wtd'])) {
     
     if ($msg == "true") {
         $billId = $_GET['id'];
-        $query = "SELECT type, amount FROM billing WHERE billId = '$billId'";
+        $query = "SELECT type, amount, billTo FROM billing WHERE billId = '$billId'";
         $result = $db->getData($query);
         
         if ($result && !is_string($result) && !is_bool($result) && mysqli_num_rows($result) > 0) {
@@ -137,6 +147,12 @@ if (isset($_GET['id']) && !isset($_GET['wtd'])) {
 }
 
 function formRender($data, $billId) {
+    $firstRow = mysqli_fetch_assoc($data);
+    if (!$firstRow) {
+        header("location: view.php");
+        exit();
+    }
+    $billTo = isset($firstRow['billTo']) ? $firstRow['billTo'] : '';
 ?>
 <?php include('./../../master.php'); ?>
 <div id="page-wrapper">
@@ -154,6 +170,8 @@ function formRender($data, $billId) {
                 </div>
                 <div class="panel-body">
                     <form name="bill" action="action.php" accept-charset="utf-8" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="billId" value="<?php echo htmlspecialchars($billId); ?>" />
+                        <input type="hidden" name="billTo" value="<?php echo htmlspecialchars($billTo); ?>" />
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="col-lg-8"></div>
@@ -177,7 +195,13 @@ function formRender($data, $billId) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <?php while ($row = mysqli_fetch_array($data)) {
+                                            <?php
+                                                echo '<tr>
+                                                        <td><input type="checkbox" name="chk"/></td>
+                                                        <td><input type="text" name="type[]" class="form-control" placeholder="Bill Type I.E. establish,paper,meal" value="'.$firstRow['type'].'"/></td>
+                                                        <td><input type="text" name="amount[]" class="form-control" placeholder="Amount" value="'.$firstRow['amount'].'"/></td>
+                                                      </tr>';
+                                                while ($row = mysqli_fetch_array($data)) {
                                                 echo '<tr>
                                                         <td><input type="checkbox" name="chk"/></td>
                                                         <td><input type="text" name="type[]" class="form-control" placeholder="Bill Type I.E. establish,paper,meal" value="'.$row['type'].'"/></td>

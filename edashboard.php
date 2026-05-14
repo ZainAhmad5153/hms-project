@@ -25,18 +25,20 @@ else
     $db = new \dbPlayer\dbPlayer();
     $msg = $db->open();
 
-    if ($msg = "true") {
+    if ($msg == "true") {
 
 
         $result = $db->getData("SELECT serial,title,description,DATE_FORMAT(createdDate,'%D %M,%Y %h:%i:%s %p') as date FROM notice ORDER BY serial DESC LIMIT 4");
-        if(false===strpos((string)$result,"Can't"))
+        if($result && !is_string($result) && !is_bool($result))
         {
-
             $GLOBALS['data']=$result;
         }
         else
         {
-            echo '<script type="text/javascript"> alert("' . $result . '");</script>';
+            $GLOBALS['data'] = false;
+            if (is_string($result) && strpos($result, "Can't") !== false) {
+                echo '<script type="text/javascript"> alert("' . $result . '");</script>';
+            }
         }
     } else {
         echo '<script type="text/javascript"> alert("' . $msg . '");</script>';
@@ -48,6 +50,24 @@ else
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
+                <div class="panel panel-default hms-hero">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h2 class="hms-hero-title">Employee Workspace</h2>
+                                <p class="hms-hero-subtitle">Track notices and schedule updates for your daily hostel operations.</p>
+                            </div>
+                            <div class="col-md-4 text-right">
+                                <span class="hms-chip"><i class="fa fa-calendar"></i> <?php echo date('d M, Y'); ?></span>
+                                <span class="hms-chip"><i class="fa fa-user"></i> Employee Panel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
                 <h1 class="page-header titlehms"><i class="fa fa-hand-o-right"></i>Dashboard<i class="fa fa-hand-o-left"></i></h1>
             </div>
             <!-- /.col-lg-12 -->
@@ -56,16 +76,18 @@ else
 
         <div class="row">
             <div class="col-lg-6">
-                <div class="panel panel-info">
+                <div class="panel panel-info hms-elevated">
                     <div class="panel-heading">
                         <i class="fa fa-list-alt fa-fw"></i>Notice Board
                     </div>
                     <div class="panel-body">
-                        <div id="accordion" class="panel-group">
-                            <?php foreach ($GLOBALS['data'] as $row) {
+                        <div id="accordion" class="panel-group hms-notice-list">
+                            <?php
+                            if (isset($GLOBALS['data']) && $GLOBALS['data'] && !is_string($GLOBALS['data'])) {
+                                while ($row = mysqli_fetch_assoc($GLOBALS['data'])) {
 
 
-                                echo  '<div class="panel panel-success">
+                                echo  '<div class="panel panel-success notice-item">
                                 <div class="panel-heading">
                                     <h4 class="panel-title">
                                         <a href="#'.$row['serial'].'" data-parent="#accordion" data-toggle="collapse" aria-expanded="false" class="collapsed">'.$row['title'].'&nbsp;['.$row['date'].']</a>';
@@ -77,6 +99,9 @@ else
                                 echo    '</div></div></div>';
 
 
+                                }
+                            } else {
+                                echo '<div class="alert alert-info">No notices available</div>';
                             }
                             ?>
                         </div>
@@ -88,7 +113,7 @@ else
             </div>
             <div class="col-lg-6">
 
-                <div class="custom-calendar-wrap">
+                <div class="custom-calendar-wrap hms-elevated">
                     <div id="custom-inner" class="custom-inner">
                         <div class="custom-header clearfix">
                             <nav>

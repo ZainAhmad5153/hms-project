@@ -93,13 +93,30 @@ if ($ses->isExpired()) {
 <div id="page-wrapper">
     <div class="row">
         <div class="col-lg-12">
+            <div class="panel panel-default hms-hero">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h2 class="hms-hero-title">Student Directory</h2>
+                            <p class="hms-hero-subtitle">Manage student records, guardian details, and quick actions from one workspace.</p>
+                        </div>
+                        <div class="col-md-4 text-right">
+                            <a href="admission.php" class="btn btn-success"><i class="fa fa-plus"></i> New Admission</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
             <h1 class="page-header titlehms"><i class="fa fa-hand-o-right"></i>Student List</h1>
         </div>
     </div>
 
     <div class="row">
         <div class="col-lg-12">
-            <div class="panel panel-default">
+            <div class="panel panel-default hms-elevated">
                 <div class="panel-heading">
                     <i class="fa fa-info-circle fa-fw"></i>Student List
                 </div>

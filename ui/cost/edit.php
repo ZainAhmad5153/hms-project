@@ -15,29 +15,20 @@ if (isset($_GET['id']) && $_GET['wtd']) {
     $msg = $db->open();
     if($_GET['wtd']==="edit")
     {
-
-
-
-        if ($msg = "true") {
-
+        if ($msg == "true") {
             $data = array();
             $result = $db->getData("SELECT * FROM cost where serial='".$GLOBALS["serial"]."'");
-            // var_dump($result);
-            if(false===strpos((string)$result,"Can't"))
-            {
-                $data = array();
-                while ($row = mysqli_fetch_array($result)) {
-                    array_push($data,$row['type']);
-                    array_push($data,$row['amount']);
 
-                    array_push($data,$row['description']);
+            if ($result && !is_string($result) && !is_bool($result) && mysqli_num_rows($result) > 0) {
+                while ($row = mysqli_fetch_assoc($result)) {
+                    array_push($data, $row['type']);
+                    array_push($data, $row['amount']);
+                    array_push($data, $row['description']);
                 }
-                // var_dump($data);
                 formRender($data);
-            }
-            else
-            {
-                echo '<script type="text/javascript"> alert("' . $result . '");</script>';
+            } else {
+                $errMsg = is_string($result) ? $result : "Cost record not found";
+                echo '<script type="text/javascript"> alert("' . addslashes($errMsg) . '"); window.location="view.php";</script>';
             }
         } else {
             echo '<script type="text/javascript"> alert("' . $msg . '");</script>';
@@ -45,34 +36,25 @@ if (isset($_GET['id']) && $_GET['wtd']) {
     }
     elseif($_GET['wtd']==="delete")
     {
-        if ($msg = "true") {
-
-
+        if ($msg == "true") {
             $result = $db->delete("delete from cost where serial='".$GLOBALS['serial']."'");
 
-            if(false===strpos((string)$result,"Can't"))
-            {
-                echo '<script type="text/javascript"> alert("Cost Deleted Successfully.");
-                                window.location.href = "view.php";
-                        </script>';
-            }
-            else
-            {
-                echo '<script type="text/javascript"> alert("' . $result . '");</script>';
+            if ($result === "true") {
+                echo '<script type="text/javascript"> alert("Cost Deleted Successfully."); window.location.href = "view.php";</script>';
+            } else {
+                $errMsg = is_string($result) ? $result : "Delete failed";
+                echo '<script type="text/javascript"> alert("' . addslashes($errMsg) . '");</script>';
             }
         } else {
             echo '<script type="text/javascript"> alert("' . $msg . '");</script>';
         }
-
     }
     else
     {
         header("location: view.php");
-
     }
-
 }
-elseif($_GET['update']=="1")
+elseif(isset($_GET['update']) && $_GET['update']=="1")
 {
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -83,7 +65,7 @@ elseif($_GET['update']=="1")
             $serialFor=$ses->Get("serialFor");
             $db = new \dbPlayer\dbPlayer();
             $msg = $db->open();
-            if ($msg = "true") {
+            if ($msg == "true") {
 
 
                 $data = array(

@@ -13,12 +13,21 @@ $ses = new \sessionManager\sessionManager();
 $ses->start();
 $loginId=$ses->Get("userIdLoged");
 $loginGrp=$ses->Get("userGroupId");
+$billId = "";
+$billInfo = array("", "", 0.00);
 
 if(isset($_POST["btnPrint"])) {
-
-
-
-        $billId= $ses->Get("billId");
+        $billId = $ses->Get("billId");
+        if (empty($billId) && isset($_GET['billId'])) {
+            $billId = $_GET['billId'];
+        }
+        if (empty($billId) && isset($_GET['id'])) {
+            $billId = $_GET['id'];
+        }
+        if (empty($billId)) {
+            header("location: view.php");
+            exit();
+        }
         class PDF extends FPDF
         {
 // Page header
@@ -127,9 +136,9 @@ if(isset($_POST["btnPrint"])) {
        // $userId = $ses->Get("userId");
 
 }
-elseif (isset($_GET['billId'])) {
+elseif (isset($_GET['billId']) || isset($_GET['id'])) {
 
-       $billId=$_GET['billId'];
+       $billId = isset($_GET['billId']) ? $_GET['billId'] : $_GET['id'];
       $ses->Set("billId",$billId);
       $billData = array();
      $billInfo = array("","",0.00);
@@ -141,7 +150,7 @@ elseif (isset($_GET['billId'])) {
             $result = mysqli_query($db->connection, "SELECT a.billId,b.name,a.type,a.amount,DATE_FORMAT(a.billingDate,'%D %M,%Y') as date from billing as a,studentinfo as b where a.billTo=b.userId and  a.billId='" . $billId . "'");
 
 
-            if (false === strpos((string)$result, "Can't")) {
+            if ($result && !is_string($result) && !is_bool($result)) {
 
 
                 $GLOBALS['output'].='<div class="table-responsive">

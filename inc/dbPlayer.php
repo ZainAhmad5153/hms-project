@@ -69,7 +69,11 @@ class dbPlayer {
                 return "Can't insert data: " . $error;
             }
             
-            return mysqli_insert_id($this->connection);
+            $insertId = mysqli_insert_id($this->connection);
+            // For tables without AUTO_INCREMENT, mysqli_insert_id returns 0
+            // even on success. Return 1 in that case so callers that check
+            // ($result > 0) treat the insert as successful.
+            return $insertId > 0 ? $insertId : 1;
         } catch (\Exception $e) {
             return "Error: " . $e->getMessage();
         }

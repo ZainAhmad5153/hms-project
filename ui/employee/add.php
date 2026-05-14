@@ -31,12 +31,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $db = new \dbPlayer\dbPlayer();
         $msg = $db->open();
         //echo '<script type="text/javascript"> alert("'.$msg.'");</script>';
-        if ($msg = "true") {
+        if ($msg == "true") {
             $userIds = $db->getAutoId("EMP");
             $flup = new fileUploader\fileUploader();
-            $perPhoto = $flup->upload("/hms/files/photos/",$_FILES['perPhoto'], $userIds[1]);
-            // var_dump($perPhoto);
-            if (strpos($perPhoto, 'Error:') == false) {
+            $hasFile = isset($_FILES['perPhoto']) && !empty($_FILES['perPhoto']['name']) && $_FILES['perPhoto']['error'] === 0;
+            $perPhoto = $hasFile ? $flup->upload("/hms/files/photos/", $_FILES['perPhoto'], $userIds[1]) : '';
+            if (!$hasFile || strpos($perPhoto, 'Error:') === false) {
                // $dateNow=date("Y-m-d");
                $sal = (float)$_POST['salary'];
                 $handyCam = new \handyCam\handyCam();
@@ -70,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         'isVerifed' => 'Y'
                     );
                     $result=$db->insertData("users",$data);
-                    if($result>=0)
+                    if (is_numeric($result) && $result > 0)
                     {
                         $id =intval($userIds[0])+1;
 
@@ -264,8 +264,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <label>Photo</label>
                                         <div class="input-group">
 
-                                            <input type="file" class="form-control" name="perPhoto" required>
+                                            <input type="file" class="form-control" name="perPhoto">
                                         </div>
+                                        <small class="text-muted">Optional. JPG/PNG &lt; 1MB.</small>
                                     </div>
 
                                 </div>

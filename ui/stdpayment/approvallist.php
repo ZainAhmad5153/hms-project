@@ -71,25 +71,25 @@ if ($ses->isExpired()) {
             while ($row = mysqli_fetch_assoc($result)) { // Fixed: Changed mysql_fetch_array to mysqli_fetch_assoc
                 $rowCount++;
                 $GLOBALS['isData'] = "1";
-                $GLOBALS['output'] .= 'tr';
-                $GLOBALS['output'] .= 'td' . htmlspecialchars($row['name']) . '/td';
-                $GLOBALS['output'] .= 'td' . $handyCam->getAppDate($row['transDate']) . '/td';
-                $GLOBALS['output'] .= 'td' . htmlspecialchars($row['paymentBy']) . '/td';
-                $GLOBALS['output'] .= 'td' . htmlspecialchars($row['transNo']) . '/td';
-                $GLOBALS['output'] .= 'td' . number_format($row['amount'], 2) . ' /- /td';
-                $GLOBALS['output'] .= 'td' . htmlspecialchars($row['remark']) . '/td';
-                $GLOBALS['output'] .= 'td
+                $GLOBALS['output'] .= '<tr>';
+                $GLOBALS['output'] .= '<td>' . htmlspecialchars($row['name']) . '</td>';
+                $GLOBALS['output'] .= '<td>' . $handyCam->getAppDate($row['transDate']) . '</td>';
+                $GLOBALS['output'] .= '<td>' . htmlspecialchars($row['paymentBy']) . '</td>';
+                $GLOBALS['output'] .= '<td>' . htmlspecialchars($row['transNo']) . '</td>';
+                $GLOBALS['output'] .= '<td>' . number_format($row['amount'], 2) . ' /- </td>';
+                $GLOBALS['output'] .= '<td>' . htmlspecialchars($row['remark']) . '</td>';
+                $GLOBALS['output'] .= '<td>
                                         <div class="btn-group">
                                             <a title="Approve" class="btn btn-success btn-sm" href="approvallist.php?id=' . $row['serial'] . '&wtd=delete" onclick="return confirm(\'Are you sure you want to approve this payment?\');">
                                                 <i class="fa fa-check"></i> Approve
                                             </a>
                                         </div>
-                                        /td';
-                $GLOBALS['output'] .= '/tr';
+                                        </td>';
+                $GLOBALS['output'] .= '</tr>';
             }
             
             $GLOBALS['output'] .= '</tbody>';
-            $GLOBALS['output'] .= 'table';
+            $GLOBALS['output'] .= '</table>';
             $GLOBALS['output'] .= '</div>';
             
             if ($rowCount == 0) {

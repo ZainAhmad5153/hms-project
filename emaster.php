@@ -16,6 +16,9 @@ $name=$ses->Get("name");
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
     <meta name="author" content="">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <title><?php echo $GLOBALS['title'];?></title>
 
@@ -52,7 +55,7 @@ $name=$ses->Get("name");
 
 </head>
 
-<body>
+<body class="hms-ui employee-ui">
 
 <div id="wrapper">
 
@@ -65,7 +68,7 @@ $name=$ses->Get("name");
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <img alt="HMS" class="pull-left" src="<?php echo $base_url.''?>"><a class="navbar-brand titlehms" href="<?php echo $base_url.'edashboard.php'?>">Hostel Management System</a>
+            <img alt="HMS" class="pull-left" src="<?php echo $base_url.'site/images/logonav.png'?>"><a class="navbar-brand titlehms" href="<?php echo $base_url.'edashboard.php'?>">Hostel Management System</a>
         </div>
         <!-- /.navbar-header -->
 

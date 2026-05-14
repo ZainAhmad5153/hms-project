@@ -77,12 +77,12 @@ else {
             $currentDeposit = isset($depositData['total_deposit']) ? $depositData['total_deposit'] : 0;
         }
         
-        // 3. Get Payment Status (Paid vs Due)
-        $paymentQuery = "SELECT 
-                            SUM(CASE WHEN status = 'P' THEN amount ELSE 0 END) as total_paid,
-                            SUM(CASE WHEN status = 'U' THEN amount ELSE 0 END) as total_due
-                         FROM payment_records 
-                         WHERE userId = '$studentId'";
+          // 3. Get Payment Status (Approved vs Pending)
+          $paymentQuery = "SELECT 
+                                     SUM(CASE WHEN isApprove = 'Yes' THEN amount ELSE 0 END) as total_paid,
+                                     SUM(CASE WHEN isApprove = 'No' THEN amount ELSE 0 END) as total_due
+                                 FROM stdpayment 
+                                 WHERE userId = '$studentId'";
         $paymentResult = $db->getData($paymentQuery);
         $totalPaid = 0;
         $totalDue = 0;
@@ -149,10 +149,14 @@ else {
         $recentMeals = $db->getData($recentMealsQuery);
         
         // 8. Get Recent Payments (Last 10)
-        $recentPaymentsQuery = "SELECT paymentDate, paymentType, amount, status 
-                                FROM payment_records 
+        $recentPaymentsQuery = "SELECT 
+                                    transDate as paymentDate,
+                                    paymentBy as paymentType,
+                                    amount,
+                                    CASE WHEN isApprove = 'Yes' THEN 'P' ELSE 'U' END as status
+                                FROM stdpayment 
                                 WHERE userId = '$studentId' 
-                                ORDER BY paymentDate DESC LIMIT 10";
+                                ORDER BY transDate DESC LIMIT 10";
         $recentPayments = $db->getData($recentPaymentsQuery);
         
         // 9. Get Notices
@@ -268,7 +272,7 @@ else {
                         <div class="col-md-4">
                             <div class="info-row">
                                 <span class="info-label">Phone:</span>
-                                <span><?php echo isset($studentInfo['phone']) ? $studentInfo['phone'] : 'Not Provided'; ?></span>
+                                <span><?php echo isset($studentInfo['cellNo']) ? $studentInfo['cellNo'] : 'Not Provided'; ?></span>
                             </div>
                             <div class="info-row">
                                 <span class="info-label">Email:</span>

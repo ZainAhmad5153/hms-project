@@ -360,13 +360,31 @@ if ($loginGrp === "UG004") {
 <div id="page-wrapper">
     <div class="row">
         <div class="col-lg-12">
+            <div class="panel panel-default hms-hero">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h2 class="hms-hero-title">Student Payment Center</h2>
+                            <p class="hms-hero-subtitle">Track receipts, verify payment methods and keep student finance records accurate.</p>
+                        </div>
+                        <div class="col-md-4 text-right">
+                            <span class="hms-chip"><i class="fa fa-money"></i> Finance Module</span>
+                            <span class="hms-chip"><i class="fa fa-calendar"></i> <?php echo date('d M, Y'); ?></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
             <h1 class="page-header titlehms"><i class="fa fa-hand-o-right"></i>Payment View</h1>
         </div>
     </div>
 
     <div class="row">
         <div class="col-lg-12">
-            <div class="panel panel-default">
+            <div class="panel panel-default hms-elevated">
                 <div class="panel-heading">
                     <i class="fa fa-info-circle fa-fw"></i><i class="fa fa-hand-o-right"></i> Student Payment View
                 </div>

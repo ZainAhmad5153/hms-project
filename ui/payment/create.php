@@ -26,7 +26,7 @@ else
             $db = new \dbPlayer\dbPlayer();
             $msg = $db->open();
 
-            if ($msg = "true") {
+            if ($msg == "true") {
 
 
                 $amount = (float)$_POST['amount'];
@@ -40,7 +40,7 @@ else
                 );
                 $result = $db->insertData("payment",$data);
 
-                if($result>=0)
+                if (is_numeric($result) && $result > 0)
                 {
 
                     //  $db->close();
